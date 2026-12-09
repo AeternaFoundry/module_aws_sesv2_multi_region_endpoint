@@ -16,5 +16,13 @@ resource "aws_sesv2_multi_region_endpoint" "sesv2_multi_region_endpoints" {
       }
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+    }
+  }
 }
 

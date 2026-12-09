@@ -9,6 +9,9 @@ Optional:
     - details (block):
         - routes_details (optional, block):
             - region (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
 EOT
 
   type = map(object({
@@ -20,6 +23,10 @@ EOT
         region = string
       })))
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+    }))
   }))
 }
 
